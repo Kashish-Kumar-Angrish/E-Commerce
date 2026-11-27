@@ -10,7 +10,7 @@ import { shopContext } from '../context/Shopcontext'
 const Navbar = () => {
 
     const [visible, setVisible] = useState(false);
-    const { showSearch, setShowSearch } = useContext(shopContext)
+    const { setShowSearch, getCardCount } = useContext(shopContext)
 
     return (
         <div className='flex justify-between items-center filter:drop-shadow-md py-5 font-medium '>
@@ -46,7 +46,10 @@ const Navbar = () => {
                 <FiSearch onClick={() => { setShowSearch(true) }} size={20} className='w-5 cursor-pointer' />
 
                 <div className='group relative '>
-                    <FaRegUser className='w-5 cursor-pointer' />
+                    <Link to='/login' >
+                     <FaRegUser className='w-5 cursor-pointer' />
+                    </Link>
+
                     <div className='group-hover:block hidden absolute dropdown-menu right-0 pt-4'>
                         <div className='flex flex-col w-36 py-3 px-5 bg-slate-100 text-gray-500 rounded'>
                             <p className='cursor-pointer hover:text-black'>My Profile</p>
@@ -58,7 +61,7 @@ const Navbar = () => {
 
                 <Link to='/cart' className='relative'>
                     <IoMdCart size={20} />
-                    <p className='absolute bottom-2.5 left-1.5 w-4 text-center leading-4 bg-black text-white aspect-square rounded-full text-[10px]'>10</p>
+                    <p className='absolute bottom-2.5 left-1.5 w-4 text-center leading-4 bg-black text-white aspect-square rounded-full text-[10px]'>{getCardCount()}</p>
                 </Link>
                 <RiMenu2Fill onClick={() => { setVisible(true) }} size={20} className=' cursor-pointer sm:hidden' />
             </div>
@@ -70,7 +73,7 @@ const Navbar = () => {
                     <div onClick={() => { setVisible(false) }} className='flex items-center gap-4 p-3 cursor-pointer'>
                         <IoMdClose size={20} className='block' />
                     </div>
-                    <NavLink onClick={() => { setVisibl(false) }} to='/' className='p-2 pl-6 border hover:bg-black hover:text-white' style={({ isActive }) => ({ background: isActive ? "black" : "", color: isActive ? "white" : "" })}>HOME</NavLink>
+                    <NavLink onClick={() => { setVisible(false) }} to='/' className='p-2 pl-6 border hover:bg-black hover:text-white' style={({ isActive }) => ({ background: isActive ? "black" : "", color: isActive ? "white" : "" })}>HOME</NavLink>
                     <NavLink onClick={() => { setVisible(false) }} to='/collection' className='p-2 pl-6 border-b hover:bg-black hover:text-white' style={({ isActive }) => ({ background: isActive ? "black" : "", color: isActive ? "white" : "" })} >COLLECTION</NavLink>
                     <NavLink onClick={() => { setVisible(false) }} to='/about' className='p-2 pl-6 border-b hover:bg-black hover:text-white' style={({ isActive }) => ({ background: isActive ? "black" : "", color: isActive ? "white" : "" })}>ABOUT</NavLink>
                     <NavLink onClick={() => { setVisible(false) }} to='/contact' className='p-2 pl-6 border-b hover:bg-black hover:text-white' style={({ isActive }) => ({ background: isActive ? "black" : "", color: isActive ? "white" : "" })}>CONTACT</NavLink>

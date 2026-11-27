@@ -7,7 +7,7 @@ const Productitem = ({ id, image, name, price }) => {
     const { currency } = useContext(shopContext)
 
     return (
-        <Link className='text-gray-700 cursor-pointer' to={`/porduct/${id}`}>
+        <Link className='text-gray-700 cursor-pointer' to={`/product/${id}`}>
             <div className='overflow-hidden'>
                 <img className='hover:scale-110 transition ease-in-out w-2xl' src={image} alt="" />
             </div>

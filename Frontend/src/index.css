@@ -9,6 +9,10 @@ a.active hr {
     font-family: "Outfit", sans-serif;
 }
 
+::-webkit-scrollbar{
+    display: none;
+}
+
 .outfit-uniquifier {
     font-family: "Outfit", sans-serif;
     font-optical-sizing: auto;
