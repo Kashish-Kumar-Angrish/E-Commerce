@@ -1,5 +1,7 @@
 import Hero from './Hero.jpg'
 import Icon from './Icon.jpeg'
+import about_img from './about_img.png'
+import contact_img from './contact_img.png'
 import pimg1 from './pimg1.jpg'
 import pimg2 from './pimg2.jpg'
 import pimg3 from './pimg3.jpg'
@@ -26,6 +28,9 @@ import pimg20 from './pimg20.jpg'
 const images = {
   Hero,
   Icon,
+  about_img,
+  contact_img,
+  pimg9,
 }
 
 {/*
