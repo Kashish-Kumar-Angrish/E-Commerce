@@ -10,5 +10,4 @@ productRouter.post('/remove', removePoduct);
 productRouter.post('/single', singleProductDetails);
 productRouter.get('/list', listProduct);
 
-
 export default productRouter;

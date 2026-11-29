@@ -32,4 +32,4 @@ const adminAuth = async (req, res)=>{
     }
 }
 
-export default adminAuth
+export default adminAuth;
