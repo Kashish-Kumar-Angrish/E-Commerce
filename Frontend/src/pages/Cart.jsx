@@ -2,13 +2,12 @@ import React, { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { shopContext } from '../context/Shopcontext'
 import Title from '../components/Title'
-import { products } from '../assets/assets';
 import { RiDeleteBinLine } from 'react-icons/ri'
 import CartTotal from '../components/CartTotal';
 
 const Cart = () => {
 
-    const { currency, cartItems, updateQuantity } = useContext(shopContext);
+    const { currency, cartItems, updateQuantity, products } = useContext(shopContext);
     const navigate = useNavigate();
 
     const [cartData, setCartData] = useState([])
@@ -42,10 +41,16 @@ const Cart = () => {
 
                         const productData = products.find((product) => (product._id === item._id))
 
+                        if (!productData) return null;
+
                         return (
-                            <div key={`${item._id}-${item.size}`} className='flex justify-between py-4 border-b border-t text-gray-700 grid-cols[4fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr] items-center gap-4'>
+                            <div key={`${item._id}-${item.size}`} className='grid grid-cols-[4fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr] py-4 border-b border-t text-gray-700 items-center gap-4'>
                                 <div className='flex items-start gap-6'>
-                                    <img className='w-16 sm:w-20' src={productData.image} alt="" />
+                                    <img
+                                        className='w-16 sm:w-20'
+                                        src={Array.isArray(productData.image) ? productData.image[0] : productData.image}
+                                        alt={productData.name}
+                                    />
                                     <div>
                                         <p className='text-xs text-lg font-medium'>{productData.name}</p>
                                         <div className='flex item-center gap-2 mt-2'>

@@ -1,4 +1,6 @@
-import { Routes, Route } from 'react-router-dom'
+import { useContext } from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { shopContext } from './context/Shopcontext'
 import Home from './pages/Home'
 import Collections from './pages/Collections'
 import About from './pages/About'
@@ -15,6 +17,8 @@ import {ToastContainer} from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 
 const App = () => {
+  const { token } = useContext(shopContext)
+
   return (
     <div className='px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]'>
 
@@ -29,10 +33,10 @@ const App = () => {
         <Route path='/contact' element={<Contact />} />
         <Route path='/contact' element={<Contact />} />
         <Route path='/product/:productId' element={<Product />} />
-        <Route path='/cart' element={<Cart />} />
+        <Route path='/cart' element={token ? <Cart /> : <Navigate to='/login' replace />} />
         <Route path='/login' element={<Login />} />
-        <Route path='/place-order' element={<PlaceOrder />} />
-        <Route path='/orders' element={<Orders />} />
+        <Route path='/place-order' element={token ? <PlaceOrder /> : <Navigate to='/login' replace />} />
+        <Route path='/orders' element={token ? <Orders /> : <Navigate to='/login' replace />} />
       </Routes>
 
       <Footer />

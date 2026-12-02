@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { shopContext } from '../context/Shopcontext'
 import Title from './Title';
 import Productitem from './Productitem';
@@ -10,7 +10,7 @@ const Bestseller = () => {
 
     useEffect(() => {
         if (products?.length) {
-            const bestProduct = products.filter((item) => item.bestseller)
+            const bestProduct = products.filter((item) => item.bestSeller)
             setBestSeller(bestProduct.slice(0, 5))
         }
     }, [products])

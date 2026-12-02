@@ -118,8 +118,8 @@ const Collections = () => {
                 {/* Map Products */}
                 <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 gap-y-6'>
                     {
-                        filterProducts.map((items, index) => (
-                            <Productitem key={index} id={items.index} name={items.name} price={items.price} image={items.image} />
+                        filterProducts.map((items) => (
+                            <Productitem key={items._id} id={items._id} name={items.name} price={items.price} image={items.image} />
                         ))
                     }
                 </div>
