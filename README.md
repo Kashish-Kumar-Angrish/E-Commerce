@@ -1,4 +1,4 @@
-# Forever E-Commerce
+# E-Commerce
 
 A full-stack MERN e-commerce platform with a customer storefront, an admin dashboard, and a REST API for authentication, products, cart management, and orders.
 
