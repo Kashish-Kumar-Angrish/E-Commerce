@@ -42,6 +42,18 @@ const ShopContextProvider = (props) => {
         }
         setCartItems(cartData);
 
+        if(token){
+            try {
+                
+                await axios.post(backendUrl + `/api/cart/add`, {itemId, size}, {headers: {token}});
+
+
+            } catch (err) {
+                console.log(err);
+                toast.error(err.message);
+            }
+        }
+
     }
 
     const getCardCount = () =>{
@@ -62,7 +74,7 @@ const ShopContextProvider = (props) => {
         return totalCount;
     }
 
-    const updateQuantity = (itemId, size, quantity) => {
+    const updateQuantity = async (itemId, size, quantity) => {
         const parsedQuantity = Number(quantity);
         if (!Number.isInteger(parsedQuantity) || parsedQuantity < 0) return;
 
@@ -81,6 +93,17 @@ const ShopContextProvider = (props) => {
 
             return cartData;
         });
+        
+        if(token){
+            try {
+                
+                await axios.post(backendUrl + '/api/cart/update', {itemId, size, quantity}, {headers: {token}});
+
+            } catch (err) {
+                console.log(err);
+                toast.error(err.message);
+            }
+        }
     }
 
     const getCartAmount = ()=>{
@@ -121,6 +144,33 @@ const ShopContextProvider = (props) => {
     useEffect(()=>{
         getProductsData();
     },[])
+
+    useEffect(() => {
+        if (!token) return;
+
+        let isCurrent = true;
+        const loadUserCart = async () => {
+            try {
+                const response = await axios.post(backendUrl + '/api/cart/get', {}, {headers: {token}});
+                if (!isCurrent) return;
+
+                if (response.data.success) {
+                    setCartItems(response.data.cartData);
+                } else {
+                    toast.error(response.data.message || 'Unable to load your cart.');
+                }
+            } catch (err) {
+                if (!isCurrent) return;
+                console.log(err);
+                toast.error(err.response?.data?.message || err.message);
+            }
+        };
+
+        loadUserCart();
+        return () => {
+            isCurrent = false;
+        };
+    }, [backendUrl, token])
 
     const value = {
         products, currency, delivery_fee,

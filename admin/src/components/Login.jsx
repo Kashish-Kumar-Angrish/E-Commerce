@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import Button from "./Button"
 import axios from "axios";
-import { BackendURL } from "../App";
+import { BackendURL } from "../config";
 import { toast } from "react-toastify";
 
 

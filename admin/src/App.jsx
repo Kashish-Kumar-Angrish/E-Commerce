@@ -9,9 +9,6 @@ import Login from './components/Login'
 import {ToastContainer} from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 
-export const BackendURL = import.meta.env.VITE_BACKEND_URL;
-export const currency = '$'
-
 const App = () => {
 
   const [token, setToken] = useState(localStorage.getItem('token') || '');
@@ -37,7 +34,7 @@ const App = () => {
             <Routes>
               <Route path="/add" element={<Add />} token={token} />
               <Route path="/orders" element={<List token={token} />} />
-              <Route path="/parcels" element={<Orders />} token={token} />
+              <Route path="/parcels" element={<Orders token={token} />} />
             </Routes>
           </div>
         </div>

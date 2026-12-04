@@ -5,7 +5,7 @@ import jwt from 'jsonwebtoken'
 
 //creating token
 const createToken = (id) => {
-    return jwt.sign({id}, process.env.SECRET_KEY)
+    return jwt.sign({userId: id}, process.env.SECRET_KEY)
 }
 
 //route for user login

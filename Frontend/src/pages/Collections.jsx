@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useMemo, useState } from 'react'
 import { shopContext } from '../context/Shopcontext'
 import { IoMdArrowDropdown } from 'react-icons/io';
 import Title from '../components/Title'
@@ -6,9 +6,8 @@ import Productitem from '../components/Productitem'
 
 const Collections = () => {
 
-    const { products } = useContext(shopContext);
+    const { products, search } = useContext(shopContext);
     const [showFilter, setShowFilter] = useState(false)
-    const [filterProducts, setFilterProducts] = useState([])
     const [category, setCategory] = useState([])
     const [subCategory, setSubCategory] = useState([])
     const [sortType, setSortType] = useState('relevant')
@@ -31,7 +30,7 @@ const Collections = () => {
         )
     }
 
-    const applyFilter = () => {
+    const filterProducts = useMemo(() => {
         let productsCopy = [...products]
 
         if (category.length > 0) {
@@ -46,18 +45,21 @@ const Collections = () => {
             )
         }
 
+        const searchTerm = search.trim().toLowerCase()
+        if (searchTerm) {
+            productsCopy = productsCopy.filter(item =>
+                item.name.toLowerCase().includes(searchTerm)
+            )
+        }
+
         if (sortType === 'low-high') {
             productsCopy.sort((a, b) => a.price - b.price)
         } else if (sortType === 'high-low') {
             productsCopy.sort((a, b) => b.price - a.price)
         }
 
-        setFilterProducts(productsCopy)
-    }
-
-    useEffect(() => {
-        applyFilter()
-    }, [category, subCategory, sortType, products])
+        return productsCopy
+    }, [category, subCategory, sortType, products, search])
 
 
     return (

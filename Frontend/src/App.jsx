@@ -15,6 +15,7 @@ import Footer from './components/Footer'
 import SearchBar from './components/SearchBar'
 import {ToastContainer} from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import Verify from './pages/Verify'
 
 const App = () => {
   const { token } = useContext(shopContext)
@@ -37,6 +38,7 @@ const App = () => {
         <Route path='/login' element={<Login />} />
         <Route path='/place-order' element={token ? <PlaceOrder /> : <Navigate to='/login' replace />} />
         <Route path='/orders' element={token ? <Orders /> : <Navigate to='/login' replace />} />
+        <Route path='/verify' element={token ? <Verify/>: <Navigate to='/login' replace />} />
       </Routes>
 
       <Footer />

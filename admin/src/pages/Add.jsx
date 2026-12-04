@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
-import { BackendURL } from '../App';
+import { BackendURL } from '../config';
 import { assets } from '../assets/assets'
 
 

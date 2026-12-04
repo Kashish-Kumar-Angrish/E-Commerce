@@ -72,7 +72,7 @@ const Login = () => {
                 <p className='cursor-pointer'>Forgot your password</p>
                 {
                     currentState === 'Login' ? 
-                    <p onClick={()=>setCurrentState('sign up')} className='cursor-pointer'>create Account</p> : 
+                    <p onClick={()=>setCurrentState('Sign Up')} className='cursor-pointer'>create Account</p> : 
                     <p onClick={()=>setCurrentState('Login')} className='cursor-pointer'>Login Here</p>
                 }
             </div>
