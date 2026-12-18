@@ -5,7 +5,7 @@ import { FiSearch } from 'react-icons/fi'
 import { FaRegUser } from 'react-icons/fa'
 import { IoMdCart, IoMdClose } from 'react-icons/io'
 import { RiMenu2Fill } from 'react-icons/ri'
-import { shopContext } from '../context/Shopcontext'
+import { shopContext } from '../context/shopContext'
 
 const Navbar = () => {
 

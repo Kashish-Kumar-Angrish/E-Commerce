@@ -3,7 +3,7 @@
 import { useContext, useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import axios from 'axios'
-import { shopContext } from '../context/Shopcontext'
+import { shopContext } from '../context/shopContext'
 
 const Verify = () => {
   const { backendUrl, token, setCartItems } = useContext(shopContext)

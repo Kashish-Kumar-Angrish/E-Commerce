@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
-import { shopContext } from './context/Shopcontext'
+import { shopContext } from './context/shopContext'
 import Home from './pages/Home'
 import Collections from './pages/Collections'
 import About from './pages/About'

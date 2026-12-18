@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react'
-import { shopContext } from '../context/Shopcontext'
+import { shopContext } from '../context/shopContext'
 import { FaSearch } from 'react-icons/fa'
 import { IoMdClose } from 'react-icons/io'
 import { useLocation } from 'react-router-dom'

@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
-import { shopContext } from '../context/Shopcontext';
+import { shopContext } from '../context/shopContext';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 

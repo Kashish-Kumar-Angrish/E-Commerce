@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react';
 import { useParams } from 'react-router-dom'
-import { shopContext } from '../context/Shopcontext';
+import { shopContext } from '../context/shopContext';
 import { FaStar } from 'react-icons/fa';
 import RelatedProduct from '../components/RelatedProduct';
 

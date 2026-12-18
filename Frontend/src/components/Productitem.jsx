@@ -1,5 +1,5 @@
 import React, { useContext } from 'react'
-import { shopContext } from '../context/Shopcontext'
+import { shopContext } from '../context/shopContext'
 import { Link } from 'react-router-dom'
 
 const Productitem = ({ id, image, name, price }) => {

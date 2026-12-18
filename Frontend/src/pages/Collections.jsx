@@ -1,5 +1,5 @@
 import React, { useContext, useMemo, useState } from 'react'
-import { shopContext } from '../context/Shopcontext'
+import { shopContext } from '../context/shopContext'
 import { IoMdArrowDropdown } from 'react-icons/io';
 import Title from '../components/Title'
 import Productitem from '../components/Productitem'

@@ -92,7 +92,8 @@ STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
 Create `Frontend/.env`:
 
 ```env
-VITE_BACKEND_URL=http://localhost:4000
+# For local backend development, use http://localhost:4000 instead.
+VITE_BACKEND_URL=https://e-commerce-9dpc.onrender.com
 ```
 
 ### Admin Panel
@@ -100,10 +101,10 @@ VITE_BACKEND_URL=http://localhost:4000
 Create `admin/.env`:
 
 ```env
-VITE_BACKEND_URL=http://localhost:4000
+VITE_BACKEND_URL=https://e-commerce-9dpc.onrender.com
 ```
 
-The frontend applications fall back to `http://localhost:4000` when `VITE_BACKEND_URL` is not set.
+Both frontend applications use the deployed API by default when `VITE_BACKEND_URL` is unset. To run against a local backend, set `VITE_BACKEND_URL=http://localhost:4000` in the relevant `.env` file. In Vercel, set `VITE_BACKEND_URL` to `https://e-commerce-9dpc.onrender.com` and redeploy.
 
 ## Installation
 

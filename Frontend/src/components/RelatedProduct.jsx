@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react'
-import { shopContext } from '../context/Shopcontext'
+import { shopContext } from '../context/shopContext'
 import Title from './Title'
 import Productitem from './Productitem'
 

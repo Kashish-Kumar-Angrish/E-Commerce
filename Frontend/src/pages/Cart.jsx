@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { shopContext } from '../context/Shopcontext'
+import { shopContext } from '../context/shopContext'
 import Title from '../components/Title'
 import { RiDeleteBinLine } from 'react-icons/ri'
 import CartTotal from '../components/CartTotal';
